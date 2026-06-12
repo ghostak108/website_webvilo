@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npx tsc *)",
+      "Bash(npm run *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5173)",
+      "Skill(run)",
+      "Bash(chromium-cli *)",
+      "Bash(node -e \"const { chromium } = require\\('playwright'\\); chromium.launch\\({args:['--no-sandbox']}\\).then\\(b=>{ console.log\\('playwright ok'\\); b.close\\(\\); }\\).catch\\(e=>console.log\\('no playwright:', e.message\\)\\)\")",
+      "Bash(curl -sf http://localhost:5173)",
+      "Bash(pkill -f \"vite\")",
+      "Bash(curl -s \"https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2\" -o src/assets/fonts/inter-latin.woff2)",
+      "Bash(curl -s \"https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2\" -o src/assets/fonts/inter-latin-ext.woff2)",
+      "Bash(file src/assets/fonts/*.woff2)",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --screenshot=/tmp/webvilo_top.png --window-size=1440,900 --hide-scrollbars --virtual-time-budget=5000 \"http://localhost:4173/\")",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --dump-dom --virtual-time-budget=5000 \"http://localhost:4173/\")",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --enable-logging=stderr --v=0 --virtual-time-budget=5000 --screenshot=/dev/null \"http://localhost:4173/\")",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --screenshot=/tmp/webvilo_full.png --window-size=1280,9600 --hide-scrollbars --virtual-time-budget=8000 \"http://localhost:4173/\")",
+      "Bash(sips -Z 800 /tmp/webvilo_full.png --out /tmp/webvilo_full_small.png)",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --screenshot=/tmp/webvilo_impressum.png --window-size=1280,1800 --hide-scrollbars --virtual-time-budget=5000 \"http://localhost:4173/#/impressum\")",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --screenshot=/tmp/webvilo_mobile.png --window-size=390,3000 --hide-scrollbars --virtual-time-budget=8000 \"http://localhost:4173/\")",
+      "Bash(node /tmp/shot.mjs)",
+      "Bash(sips -g pixelHeight /tmp/full_desktop.png)",
+      "Bash(node .shot.mjs)"
+    ]
+  }
+}
