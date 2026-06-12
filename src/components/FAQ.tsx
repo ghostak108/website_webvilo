@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import useReveal from '../hooks/useReveal'
+import { scrollToSection } from '../utils/navigation'
 
 const faqs = [
   {
@@ -28,7 +29,7 @@ const faqs = [
   },
   {
     q: 'Was kostet eine Website monatlich nach dem Launch?',
-    a: 'Die laufenden Kosten sind gering: Hosting 5–15 €/Monat, Domain ca. 1–2 €/Monat. Unser optionaler Pflegevertrag beginnt ab 49 €/Monat und umfasst Updates, Backups und kleine Änderungen.',
+    a: 'Laufende Kosten entstehen vor allem für Hosting und Domain und hängen vom gewählten Anbieter sowie dem Projektumfang ab. Wir weisen diese Kosten vor dem Launch transparent aus. Optional kann eine laufende Betreuung für Updates, Backups und kleinere Änderungen vereinbart werden.',
   },
 ]
 
@@ -99,7 +100,7 @@ export default function FAQ() {
           <p className="text-gray-700 font-medium mb-3">Ihre Frage ist nicht dabei?</p>
           <a
             href="#contact"
-            onClick={(e) => { e.preventDefault(); document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }) }}
+            onClick={(e) => { e.preventDefault(); scrollToSection('#contact') }}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary-700 text-white font-semibold hover:bg-primary-800 transition-colors focus-visible:rounded-xl"
           >
             Direkt fragen →

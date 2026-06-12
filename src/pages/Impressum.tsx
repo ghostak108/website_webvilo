@@ -1,4 +1,5 @@
 import LegalLayout, { Todo } from './LegalLayout'
+import { siteConfig } from '../config/site'
 
 /*
  * WICHTIG: Diese Seite enthält bewusst KEINE erfundenen Pflichtangaben.
@@ -8,7 +9,10 @@ import LegalLayout, { Todo } from './LegalLayout'
  */
 export default function Impressum() {
   return (
-    <LegalLayout title="Impressum">
+    <LegalLayout
+      title="Impressum"
+      description="Impressum und Anbieterkennzeichnung von WebVilo."
+    >
 
       <section>
         <h2>Angaben gemäß § 5 DDG</h2>
@@ -26,7 +30,7 @@ export default function Impressum() {
       <section>
         <h2>Kontakt</h2>
         <p>
-          E-Mail: <a href="mailto:nico.tritschler@icloud.com" className="text-primary-700 hover:underline">nico.tritschler@icloud.com</a><br />
+          E-Mail: <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary-700 hover:underline">{siteConfig.contactEmail}</a><br />
           Telefon: <Todo>Telefonnummer ergänzen oder Zeile entfernen</Todo>
         </p>
       </section>
@@ -43,8 +47,9 @@ export default function Impressum() {
       <section>
         <h2>Verbraucherstreitbeilegung</h2>
         <p>
-          Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer
-          Verbraucherschlichtungsstelle teilzunehmen.
+          <Todo>Prüfen und verbindlich festlegen, ob WebVilo bereit oder verpflichtet ist, an
+          einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+          Den zutreffenden Hinweis nach § 36 VSBG ergänzen.</Todo>
         </p>
       </section>
 
@@ -55,16 +60,6 @@ export default function Impressum() {
           Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen.
           Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen
           Gesetzen verantwortlich.
-        </p>
-      </section>
-
-      <section>
-        <h2>Haftung für Links</h2>
-        <p>
-          Diese Website enthält gegebenenfalls Links zu externen Websites Dritter, auf deren
-          Inhalte wir keinen Einfluss haben. Für die Inhalte der verlinkten Seiten ist stets der
-          jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Die verlinkten Seiten
-          wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft.
         </p>
       </section>
 

@@ -35,13 +35,16 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
 
-  if (route === 'impressum')   return <Impressum />
+  if (route === 'impressum') return <Impressum />
   if (route === 'datenschutz') return <Datenschutz />
 
   return (
     <div className="min-h-screen bg-white">
+      <a href="#main-content" className="skip-link">
+        Zum Hauptinhalt
+      </a>
       <Header />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Hero />
         <Features />
         <Portfolio />

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071510"/>
+      <stop offset="0.6" stop-color="#0d2818"/>
+      <stop offset="1" stop-color="#1b4332"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#c70808" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#c70808" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#background)"/>
+  <circle cx="1080" cy="60" r="310" fill="url(#glow)"/>
+  <path d="M0 500C180 420 310 460 470 520c190-120 370-90 730 10v100H0z" fill="#112e1d"/>
+  <path d="M0 555c220-90 410-40 560 30 210-95 410-80 640-10v55H0z" fill="#071510"/>
+
+  <g transform="translate(95 115) scale(4.7)">
+    <rect width="64" height="64" rx="12" fill="#ffffff"/>
+    <rect x="6.5" y="10.5" width="51" height="42" rx="5.5" fill="#f7faf8" stroke="#12222b" stroke-width="3"/>
+    <path d="M8 20.5h48" stroke="#12222b" stroke-width="3"/>
+    <circle cx="13" cy="15.5" r="1.7" fill="#1b4332"/>
+    <circle cx="19" cy="15.5" r="1.7" fill="#0f7c86"/>
+    <circle cx="25" cy="15.5" r="1.7" fill="#c70808"/>
+    <path d="M8 42c8-10 15-11 23-2 7-8 14-9 25 1v10H8z" fill="#8ca394"/>
+    <path d="M8 47c10-7 18-6 26 0 7-5 14-5 22-1v5H8z" fill="#1b4332"/>
+    <path d="M28 49V29l4-17 4 17v20z" fill="#12222b"/>
+    <path d="M25.5 49V34l2.5-5v20zm10.5 0V29l2.5 5v15z" fill="#12222b"/>
+    <path d="M31 33h2v5h-2zm0 9h2v7h-2z" fill="#ffffff"/>
+    <path d="m46 27-4 4 4 4m6-8 4 4-4 4m-4.5 2 3-12" fill="none" stroke="#0f7c86" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>
+    <path d="M13 50V37l-4 8h3l-3 5zm9 0V39l-4 7h3l-3 4z" fill="#14532d"/>
+  </g>
+
+  <text x="470" y="250" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="92" font-weight="700">WebVilo</text>
+  <text x="475" y="325" fill="#b4e6bc" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="600">Webdesign aus Freiburg</text>
+  <text x="475" y="382" fill="#d8f3dc" font-family="Arial, Helvetica, sans-serif" font-size="29">Modern. Schnell. Persönlich betreut.</text>
+</svg>

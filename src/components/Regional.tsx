@@ -11,16 +11,16 @@ function TanneIcon({ className = '' }: { className?: string }) {
 
 const highlights = [
   {
-    title: 'Wir kennen die Region',
-    text: 'Als Schwarzwälder kennen wir den lokalen Markt, die Eigenheiten und die Kunden vor Ort. Kein Stadtagentur-Ansatz — sondern echter Heimvorteil für Ihr Unternehmen.',
+    title: 'Regional ausgerichtet',
+    text: 'WebVilo richtet sein Angebot an Unternehmen, Selbstständige und lokale Betriebe in Freiburg und der Schwarzwaldregion.',
   },
   {
-    title: 'Persönlich & nahbar',
-    text: 'Kein anonymes Ticket-System, kein Outsourcing in Billiglohnländer. Sie haben einen direkten Ansprechpartner, der Ihre Website kennt wie seine Westentasche.',
+    title: 'Direkte Abstimmung',
+    text: 'Anforderungen, Entwürfe und Änderungen werden direkt mit dem Projektteam besprochen. So bleiben Entscheidungen nachvollziehbar.',
   },
   {
-    title: 'Verlässlich & langfristig',
-    text: 'Unsere Kunden kommen aus dem Schwarzwald und bleiben langfristig. Wir denken nicht in Projekten — wir denken in Partnerschaften.',
+    title: 'Wartbar umgesetzt',
+    text: 'Websites werden so geplant, dass Inhalte, Technik und Erweiterungen auch nach dem Launch übersichtlich betreut werden können.',
   },
 ]
 
@@ -59,19 +59,22 @@ export default function Regional() {
                 Verwurzelt im Schwarzwald
               </span>
               <h2 id="regional-heading" className="text-3xl sm:text-4xl font-bold text-white mb-6 leading-tight">
-                Wir bauen Websites<br />
-                <span className="text-forest-300">für Menschen, die wir kennen.</span>
+                Webdesign aus Freiburg<br />
+                <span className="text-forest-300">für Unternehmen in der Region.</span>
               </h2>
               <p className="text-forest-200/80 text-lg leading-relaxed mb-6">
-                WebVilo ist in Freiburg im Breisgau verwurzelt. Wir kennen den Schwarzwald, seine Menschen und seine Unternehmen. Handwerksbetriebe, Gasthäuser, Boutiquen, Praxen — wir wissen, wie Ihr Kunde denkt und was ihn überzeugt.
+                WebVilo arbeitet von Freiburg im Breisgau aus an modernen Websites für Firmen,
+                lokale Läden, Dienstleister und Selbstständige. Im Mittelpunkt stehen klare
+                Kommunikation, verständliche Abläufe und ein Auftritt, der zum Unternehmen passt.
               </p>
-              <p className="text-forest-200/60 leading-relaxed">
-                Während große Agenturen Kundenprojekte als Nummern behandeln, kennen wir Sie bei Namen. Ihr Erfolg ist unser Aushängeschild — und den nehmen wir persönlich.
+              <p className="text-forest-200/80 leading-relaxed">
+                Die Zusammenarbeit bleibt persönlich: Sie besprechen Ziele und Feedback direkt
+                mit dem Team, das Ihr Projekt konzipiert und umsetzt.
               </p>
             </div>
 
             {/* Region badge */}
-            <div className="opacity-0 mt-8 flex items-center gap-4" data-animate>
+            <div className="opacity-0 mt-8 flex flex-wrap items-center gap-4" data-animate>
               <div className="flex items-center gap-2 px-4 py-2.5 bg-white/10 rounded-xl border border-white/15 backdrop-blur-sm">
                 <svg className="w-5 h-5 text-primary-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                   <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />

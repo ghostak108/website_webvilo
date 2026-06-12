@@ -19,7 +19,7 @@ const services = [
       </svg>
     ),
     title: 'Lokale Suchoptimierung',
-    description: 'Wenn jemand in Freiburg oder im Schwarzwald sucht — werden Sie gefunden. Lokales SEO, das Kunden zu Ihnen bringt.',
+    description: 'Technische und inhaltliche Grundlagen verbessern Ihre Auffindbarkeit bei lokalen Suchanfragen in Freiburg und der Region.',
     accent: 'bg-forest-50 text-forest-700',
     border: 'border-forest-100 hover:border-forest-200',
   },
@@ -30,7 +30,7 @@ const services = [
       </svg>
     ),
     title: 'Mobile First',
-    description: 'Über 70 % Ihrer Kunden besuchen Ihre Website vom Smartphone. Wir bauen Seiten, die auf jedem Gerät überzeugend wirken.',
+    description: 'Viele Website-Besuche starten auf dem Smartphone. Wir bauen Seiten, die auf kleinen und großen Bildschirmen überzeugend funktionieren.',
     accent: 'bg-amber-50 text-amber-700',
     border: 'border-amber-100 hover:border-amber-200',
   },
@@ -62,7 +62,8 @@ export default function Features() {
             Alles, was Ihr Unternehmen<br className="hidden sm:block" /> digital braucht
           </h2>
           <p className="max-w-2xl mx-auto text-lg text-gray-500">
-            Von der ersten Idee bis zum Go-Live — wir begleiten Sie Schritt für Schritt und liefern eine Website, die wirklich Kunden bringt.
+            Von der ersten Idee bis zum Go-Live begleiten wir Sie Schritt für Schritt und richten
+            den Auftritt konsequent auf verständliche Inhalte und qualifizierte Anfragen aus.
           </p>
         </div>
 
@@ -89,10 +90,10 @@ export default function Features() {
           aria-label="Kennzahlen"
         >
           {[
-            { value: '2–4 Wochen', label: 'bis zur fertigen Website' },
-            { value: '90+',        label: 'Google Lighthouse Score' },
-            { value: '24h',        label: 'Antwortzeit auf Anfragen' },
-            { value: '100 %',      label: 'regional & persönlich' },
+            { value: '2–4 Wochen', label: 'typischer Projektzeitraum' },
+            { value: '90+',        label: 'Lighthouse-Zielwert' },
+            { value: 'Direkt',     label: 'Kontakt zum Projektteam' },
+            { value: 'Regional',   label: 'aus Freiburg im Breisgau' },
           ].map((stat) => (
             <div
               key={stat.label}

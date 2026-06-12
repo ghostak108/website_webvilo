@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import useReveal from '../hooks/useReveal'
+import { siteConfig } from '../config/site'
 
 interface FormState {
   name: string
@@ -9,12 +10,10 @@ interface FormState {
   interest: string
 }
 
-type Status = 'idle' | 'success'
+type Status = 'idle' | 'prepared'
 
-// TODO: Sobald ein Backend/E-Mail-Service (z. B. eigener Endpoint, Formspree o. Ä.)
-// vorhanden ist, hier die mailto-Übergabe durch einen echten Versand ersetzen.
-const CONTACT_EMAIL = 'nico.tritschler@icloud.com'
-
+// Bewusst kein serverseitiger Versand: Das Formular bereitet nur einen
+// E-Mail-Entwurf im lokal eingerichteten Mailprogramm vor.
 function buildMailto(form: FormState): string {
   const subject = `Projektanfrage über die WebVilo-Website${form.interest ? ` – ${form.interest}` : ''}`
   const body = [
@@ -26,7 +25,7 @@ function buildMailto(form: FormState): string {
     'Projektbeschreibung:',
     form.message,
   ].filter((line) => line !== null).join('\n')
-  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+  return `mailto:${siteConfig.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 
 const interests = [
@@ -51,19 +50,29 @@ export default function Contact() {
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = 'Bitte eine gültige E-Mail eingeben.'
     if (!form.message.trim()) e.message = 'Bitte beschreiben Sie Ihr Projekt kurz.'
     setErrors(e)
+
+    const firstInvalidField = (['name', 'email', 'message'] as const).find((field) => e[field])
+    if (firstInvalidField) {
+      window.requestAnimationFrame(() => document.getElementById(firstInvalidField)?.focus())
+    }
+
     return Object.keys(e).length === 0
+  }
+
+  function updateField<K extends keyof FormState>(field: K, value: FormState[K]) {
+    setForm((current) => ({ ...current, [field]: value }))
+    setErrors((current) => ({ ...current, [field]: undefined }))
+    setStatus('idle')
   }
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault()
     if (!validate()) return
-    // Öffnet das E-Mail-Programm mit vorausgefüllter Nachricht.
-    // Die Formulardaten bleiben erhalten, falls der Versand abgebrochen wird.
+    setStatus('prepared')
     window.location.href = buildMailto(form)
-    setStatus('success')
   }
 
-  const inputBase = 'w-full rounded-xl border bg-white px-4 py-3 text-sm text-gray-900 placeholder-gray-400 outline-none transition-all duration-200 focus:ring-2 focus:ring-primary-500 focus:border-primary-500'
+  const inputBase = 'w-full rounded-xl border bg-white px-4 py-3 text-sm text-gray-900 placeholder-gray-500 outline-none transition-all duration-200 focus:ring-2 focus:ring-primary-500 focus:border-primary-500'
   const inputError  = 'border-red-400 focus:ring-red-400 focus:border-red-400'
   const inputNormal = 'border-gray-200 hover:border-gray-300'
 
@@ -82,7 +91,7 @@ export default function Contact() {
                 Starten Sie Ihr Projekt
               </h2>
               <p className="text-gray-500 leading-relaxed text-lg mb-8">
-                Schreiben Sie uns — oder rufen Sie direkt an. Wir melden uns garantiert innerhalb von 24 Stunden mit einem ersten Konzept.
+                Schreiben Sie uns per E-Mail. Wir melden uns persönlich zurück und klären mit Ihnen die nächsten sinnvollen Schritte.
               </p>
             </div>
 
@@ -95,8 +104,8 @@ export default function Contact() {
                     </svg>
                   ),
                   label: 'E-Mail',
-                  value: CONTACT_EMAIL,
-                  href: `mailto:${CONTACT_EMAIL}`,
+                  value: siteConfig.contactEmail,
+                  href: `mailto:${siteConfig.contactEmail}`,
                 },
                 {
                   icon: (
@@ -106,7 +115,7 @@ export default function Contact() {
                     </svg>
                   ),
                   label: 'Standort',
-                  value: 'Freiburg im Breisgau, Schwarzwald',
+                  value: `${siteConfig.location}, ${siteConfig.region}`,
                   href: undefined,
                 },
               ].map((item) => (
@@ -135,11 +144,11 @@ export default function Contact() {
                       <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                   </div>
-                  <span className="font-semibold">48-Stunden-Versprechen</span>
+                  <span className="font-semibold">So geht es weiter</span>
                 </div>
                 <p className="text-forest-200 text-sm leading-relaxed">
-                  Nach dem Erstgespräch erhalten Sie innerhalb von 48 Stunden ein erstes Konzept
-                  und ein transparentes Festpreis-Angebot — kostenlos und unverbindlich.
+                  Nach dem Erstgespräch erhalten Sie ein passendes Konzept und ein transparentes
+                  Angebot. Umfang, Zeitplan und Kosten stimmen wir vor Projektbeginn mit Ihnen ab.
                 </p>
               </div>
             </div>
@@ -148,25 +157,27 @@ export default function Contact() {
           {/* Right: Form */}
           <div className="opacity-0" data-animate>
             <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
-              {status === 'success' ? (
+              {status === 'prepared' ? (
                 <div className="text-center py-10" role="status" aria-live="polite">
                   <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-forest-100 text-forest-700 mb-5" aria-hidden="true">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-8 h-8">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor" className="w-8 h-8">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
                     </svg>
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">Fast geschafft!</h3>
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">E-Mail-Entwurf vorbereitet</h3>
                   <p className="text-gray-500 mb-2">
                     Ihr E-Mail-Programm sollte sich mit der vorbereiteten Nachricht geöffnet haben.
-                    Bitte senden Sie die E-Mail dort ab — wir antworten innerhalb von 24 Stunden.
+                    Die Anfrage wurde noch nicht automatisch versendet. Bitte prüfen und senden Sie
+                    die E-Mail dort selbst ab.
                   </p>
                   <p className="text-gray-500 mb-6 text-sm">
                     Hat sich nichts geöffnet? Schreiben Sie uns direkt an{' '}
-                    <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary-700 font-medium hover:underline">
-                      {CONTACT_EMAIL}
+                    <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary-700 font-medium hover:underline">
+                      {siteConfig.contactEmail}
                     </a>
                   </p>
                   <button
+                    type="button"
                     onClick={() => setStatus('idle')}
                     className="px-6 py-2.5 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
                   >
@@ -186,7 +197,7 @@ export default function Contact() {
                       <select
                         id="interest"
                         value={form.interest}
-                        onChange={(e) => setForm((f) => ({ ...f, interest: e.target.value }))}
+                        onChange={(e) => updateField('interest', e.target.value)}
                         className={`${inputBase} ${inputNormal} cursor-pointer`}
                       >
                         <option value="">Bitte wählen (optional)</option>
@@ -204,8 +215,10 @@ export default function Contact() {
                         type="text"
                         autoComplete="name"
                         value={form.name}
-                        onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+                        onChange={(e) => updateField('name', e.target.value)}
                         placeholder="Max Mustermann"
+                        maxLength={100}
+                        required
                         className={`${inputBase} ${errors.name ? inputError : inputNormal}`}
                         aria-required="true"
                         aria-describedby={errors.name ? 'name-error' : undefined}
@@ -225,8 +238,10 @@ export default function Contact() {
                           type="email"
                           autoComplete="email"
                           value={form.email}
-                          onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+                          onChange={(e) => updateField('email', e.target.value)}
                           placeholder="max@beispiel.de"
+                          maxLength={254}
+                          required
                           className={`${inputBase} ${errors.email ? inputError : inputNormal}`}
                           aria-required="true"
                           aria-describedby={errors.email ? 'email-error' : undefined}
@@ -243,8 +258,9 @@ export default function Contact() {
                           type="tel"
                           autoComplete="tel"
                           value={form.phone}
-                          onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
+                          onChange={(e) => updateField('phone', e.target.value)}
                           placeholder="+49 761 …"
+                          maxLength={40}
                           className={`${inputBase} ${inputNormal}`}
                         />
                       </div>
@@ -259,8 +275,10 @@ export default function Contact() {
                         id="message"
                         rows={5}
                         value={form.message}
-                        onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+                        onChange={(e) => updateField('message', e.target.value)}
                         placeholder="Beschreiben Sie kurz Ihr Unternehmen und was Sie sich vorstellen…"
+                        maxLength={1500}
+                        required
                         className={`${inputBase} resize-none ${errors.message ? inputError : inputNormal}`}
                         aria-required="true"
                         aria-describedby={errors.message ? 'message-error' : undefined}
@@ -273,11 +291,12 @@ export default function Contact() {
                       type="submit"
                       className="w-full flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-primary-700 text-white font-bold hover:bg-primary-800 transition-all duration-200 focus-visible:rounded-xl shadow-md"
                     >
-                      Kostenlose Anfrage senden →
+                      E-Mail-Entwurf öffnen →
                     </button>
 
-                    <p className="text-center text-xs text-gray-400">
-                      Beim Absenden öffnet sich Ihr E-Mail-Programm mit der vorbereiteten Nachricht.
+                    <p className="text-center text-xs text-gray-600">
+                      Beim Öffnen wird nichts automatisch versendet. Ihr E-Mail-Programm erstellt
+                      lediglich einen Entwurf mit Ihren Angaben.{' '}
                       Ihre Angaben verarbeiten wir ausschließlich zur Beantwortung Ihrer Anfrage —{' '}
                       <a href="#/datenschutz" className="underline hover:text-gray-600">
                         Datenschutzerklärung

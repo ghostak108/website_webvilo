@@ -3,26 +3,39 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>WebVilo – Webdesign aus Freiburg & dem Schwarzwald</title>
+    <title>WebVilo – Webdesign aus Freiburg &amp; dem Schwarzwald</title>
     <meta
       name="description"
       content="WebVilo baut moderne, schnelle Websites für Unternehmen in Freiburg und dem Schwarzwald – persönlich betreut, conversion-optimiert und zum fairen Festpreis. Kostenloses Erstgespräch anfragen."
     />
+    <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#0d2818" />
+    <meta name="format-detection" content="telephone=no" />
 
+    <link rel="icon" type="image/svg+xml" href="/logo-mark.svg" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="/src/assets/fonts/inter-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="WebVilo" />
-    <meta property="og:title" content="WebVilo – Webdesign aus Freiburg & dem Schwarzwald" />
+    <meta property="og:title" content="WebVilo – Webdesign aus Freiburg &amp; dem Schwarzwald" />
     <meta
       property="og:description"
       content="Moderne Websites für Unternehmen in Freiburg und dem Schwarzwald – persönlich, schnell, conversion-optimiert."
     />
     <meta property="og:locale" content="de_DE" />
     <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="WebVilo – Webdesign aus Freiburg und dem Schwarzwald" />
     <!-- TODO: Sobald die Domain feststeht, absolute URLs ergänzen:
          <meta property="og:url" content="https://www.DOMAIN.de/" />
          <meta property="og:image" content="https://www.DOMAIN.de/og-image.jpg" />
@@ -30,14 +43,19 @@
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="WebVilo – Webdesign aus Freiburg & dem Schwarzwald" />
+    <meta name="twitter:title" content="WebVilo – Webdesign aus Freiburg &amp; dem Schwarzwald" />
     <meta
       name="twitter:description"
       content="Moderne Websites für Unternehmen in Freiburg und dem Schwarzwald – persönlich, schnell, conversion-optimiert."
     />
     <meta name="twitter:image" content="/og-image.jpg" />
+    <meta name="twitter:image:alt" content="WebVilo – Webdesign aus Freiburg und dem Schwarzwald" />
   </head>
   <body>
+    <noscript>
+      Für diese Website muss JavaScript aktiviert sein. Sie erreichen WebVilo per E-Mail an
+      nico.tritschler@icloud.com.
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

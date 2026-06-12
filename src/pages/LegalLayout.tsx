@@ -1,8 +1,9 @@
 import { type ReactNode, useEffect } from 'react'
-import logoImg from '../assets/images/logo.png'
+import Brand from '../components/Brand'
 
 interface LegalLayoutProps {
   title: string
+  description: string
   children: ReactNode
 }
 
@@ -16,20 +17,46 @@ export function Todo({ children }: { children: ReactNode }) {
   )
 }
 
-export default function LegalLayout({ title, children }: LegalLayoutProps) {
+export default function LegalLayout({ title, description, children }: LegalLayoutProps) {
   useEffect(() => {
-    document.title = `${title} – WebVilo`
+    const descriptionMeta = document.querySelector<HTMLMetaElement>('meta[name="description"]')
+    const previousDescription = descriptionMeta?.content
+    const pageTitle = `${title} – WebVilo`
+    const socialMeta = [
+      document.querySelector<HTMLMetaElement>('meta[property="og:title"]'),
+      document.querySelector<HTMLMetaElement>('meta[property="og:description"]'),
+      document.querySelector<HTMLMetaElement>('meta[name="twitter:title"]'),
+      document.querySelector<HTMLMetaElement>('meta[name="twitter:description"]'),
+    ]
+    const previousSocialContent = socialMeta.map((meta) => meta?.content)
+
+    document.title = pageTitle
     window.scrollTo(0, 0)
-    return () => { document.title = 'WebVilo – Webdesign aus Freiburg & dem Schwarzwald' }
-  }, [title])
+    if (descriptionMeta) descriptionMeta.content = description
+    socialMeta.forEach((meta, index) => {
+      if (!meta) return
+      meta.content = index % 2 === 0 ? pageTitle : description
+    })
+
+    return () => {
+      document.title = 'WebVilo – Webdesign aus Freiburg & dem Schwarzwald'
+      if (descriptionMeta && previousDescription) descriptionMeta.content = previousDescription
+      socialMeta.forEach((meta, index) => {
+        const previousContent = previousSocialContent[index]
+        if (meta && previousContent) meta.content = previousContent
+      })
+    }
+  }, [description, title])
 
   return (
     <div className="min-h-screen bg-white flex flex-col">
+      <a href="#main-content" className="skip-link">
+        Zum Hauptinhalt
+      </a>
       <header className="border-b border-gray-100 bg-white">
         <nav className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between" aria-label="Hauptnavigation">
           <a href="#/" className="flex items-center focus-visible:rounded" aria-label="WebVilo – zurück zur Startseite">
-            <img src={logoImg} alt="WebVilo Logo" width={40} height={40} className="h-10 w-10" />
-            <span className="ml-1 text-lg font-bold tracking-tight text-gray-900">WebVilo</span>
+            <Brand />
           </a>
           <a
             href="#/"
@@ -43,7 +70,11 @@ export default function LegalLayout({ title, children }: LegalLayoutProps) {
         </nav>
       </header>
 
-      <main className="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-14"
+      >
         <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-10">{title}</h1>
         <div className="space-y-8 text-gray-700 leading-relaxed [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-gray-900 [&_h2]:mb-3 [&_h3]:font-semibold [&_h3]:text-gray-900 [&_h3]:mb-2 [&_p]:mb-3 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-1">
           {children}
@@ -51,7 +82,7 @@ export default function LegalLayout({ title, children }: LegalLayoutProps) {
       </main>
 
       <footer className="border-t border-gray-100 py-8">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-400">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-600">
           <p>&copy; {new Date().getFullYear()} WebVilo. Alle Rechte vorbehalten.</p>
           <div className="flex gap-5">
             <a href="#/impressum" className="hover:text-gray-700 transition-colors">Impressum</a>

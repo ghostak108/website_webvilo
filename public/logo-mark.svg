@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">WebVilo Bildmarke</title>
+  <rect width="64" height="64" rx="12" fill="#ffffff"/>
+  <rect x="6.5" y="10.5" width="51" height="42" rx="5.5" fill="#f7faf8" stroke="#12222b" stroke-width="3"/>
+  <path d="M8 20.5h48" stroke="#12222b" stroke-width="3"/>
+  <circle cx="13" cy="15.5" r="1.7" fill="#1b4332"/>
+  <circle cx="19" cy="15.5" r="1.7" fill="#0f7c86"/>
+  <circle cx="25" cy="15.5" r="1.7" fill="#c70808"/>
+  <path d="M8 42c8-10 15-11 23-2 7-8 14-9 25 1v10H8z" fill="#8ca394"/>
+  <path d="M8 47c10-7 18-6 26 0 7-5 14-5 22-1v5H8z" fill="#1b4332"/>
+  <path d="M28 49V29l4-17 4 17v20z" fill="#12222b"/>
+  <path d="M25.5 49V34l2.5-5v20zm10.5 0V29l2.5 5v15z" fill="#12222b"/>
+  <path d="M31 33h2v5h-2zm0 9h2v7h-2z" fill="#ffffff"/>
+  <path d="m46 27-4 4 4 4m6-8 4 4-4 4m-4.5 2 3-12" fill="none" stroke="#0f7c86" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>
+  <path d="M13 50V37l-4 8h3l-3 5zm9 0V39l-4 7h3l-3 4z" fill="#14532d"/>
+</svg>

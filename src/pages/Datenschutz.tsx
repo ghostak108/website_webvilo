@@ -1,4 +1,5 @@
 import LegalLayout, { Todo } from './LegalLayout'
+import { siteConfig } from '../config/site'
 
 /*
  * Diese Datenschutzerklärung bildet die TATSÄCHLICHE technische Umsetzung ab:
@@ -10,7 +11,10 @@ import LegalLayout, { Todo } from './LegalLayout'
  */
 export default function Datenschutz() {
   return (
-    <LegalLayout title="Datenschutzerklärung">
+    <LegalLayout
+      title="Datenschutzerklärung"
+      description="Datenschutzerklärung von WebVilo mit Angaben zu Hosting, Server-Logfiles und Kontaktaufnahme per E-Mail."
+    >
 
       <section>
         <h2>1. Verantwortlicher</h2>
@@ -22,7 +26,7 @@ export default function Datenschutz() {
           <Todo>Name der verantwortlichen Person(en)</Todo><br />
           <Todo>Straße und Hausnummer</Todo><br />
           <Todo>PLZ</Todo> Freiburg im Breisgau<br />
-          E-Mail: <a href="mailto:nico.tritschler@icloud.com" className="text-primary-700 hover:underline">nico.tritschler@icloud.com</a>
+          E-Mail: <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary-700 hover:underline">{siteConfig.contactEmail}</a>
         </p>
       </section>
 
@@ -78,6 +82,15 @@ export default function Datenschutz() {
           Ihre Daten werden gelöscht, sobald sie für die Bearbeitung nicht mehr erforderlich
           sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.
         </p>
+        <p>
+          Die veröffentlichte Kontaktadresse nutzt iCloud Mail. Beim Versand einer E-Mail werden
+          die für die Kommunikation erforderlichen Daten daher auch durch den E-Mail-Anbieter
+          technisch verarbeitet.
+        </p>
+        <p>
+          <Todo>Vor Veröffentlichung die für das verwendete iCloud-Mail-Konto geltenden
+          Datenschutz- und Vertragsangaben fachkundig prüfen und bei Bedarf konkretisieren.</Todo>
+        </p>
       </section>
 
       <section>
@@ -102,16 +115,15 @@ export default function Datenschutz() {
       <section>
         <h2>6. SSL-/TLS-Verschlüsselung</h2>
         <p>
-          Diese Website nutzt aus Sicherheitsgründen eine SSL-/TLS-Verschlüsselung. Eine
-          verschlüsselte Verbindung erkennen Sie daran, dass die Adresszeile des Browsers
-          mit „https://“ beginnt.
+          <Todo>Nach dem Deployment bestätigen, dass die Website ausschließlich über HTTPS
+          erreichbar ist und HTTP automatisch auf HTTPS weiterleitet.</Todo>
         </p>
       </section>
 
       <section>
         <h2>7. Aktualität dieser Erklärung</h2>
         <p>
-          Stand: Juni 2026. Sollte sich die technische Umsetzung dieser Website ändern
+          Stand: 12. Juni 2026. Sollte sich die technische Umsetzung dieser Website ändern
           (z. B. durch ein serverseitiges Kontaktformular, Analyse-Tools oder eingebettete
           Inhalte), wird diese Datenschutzerklärung entsprechend angepasst.
         </p>

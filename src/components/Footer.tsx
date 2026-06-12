@@ -1,4 +1,7 @@
-import logoImg from '../assets/images/logo.png'
+import type { MouseEvent } from 'react'
+import Brand from './Brand'
+import { siteConfig } from '../config/site'
+import { scrollToSection } from '../utils/navigation'
 
 const footerLinks = {
   Leistungen: [
@@ -19,11 +22,11 @@ const footerLinks = {
   ],
 }
 
-const handleScroll = (href: string) => (e: React.MouseEvent) => {
+const handleScroll = (href: string) => (e: MouseEvent) => {
   // Nur Anker auf der Startseite abfangen — Routen wie #/impressum normal navigieren lassen
   if (!href.startsWith('#') || href.startsWith('#/')) return
   e.preventDefault()
-  document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
+  scrollToSection(href)
 }
 
 export default function Footer() {
@@ -46,37 +49,28 @@ export default function Footer() {
               className="inline-flex items-center mb-5 focus-visible:rounded"
               aria-label="WebVilo – zurück zur Startseite"
             >
-              <img
-                src={logoImg}
-                alt="WebVilo Logo"
-                width={56}
-                height={56}
-                loading="lazy"
-                decoding="async"
-                className="h-14 w-14 brightness-0 invert opacity-90 hover:opacity-100 transition-opacity"
-              />
-              <span className="ml-1 text-xl font-bold tracking-tight text-white">WebVilo</span>
+              <Brand textClassName="text-white" />
             </a>
-            <p className="text-sm leading-relaxed mb-5 text-gray-500">
+            <p className="text-sm leading-relaxed mb-5 text-gray-400">
               Professionelle Websites für Unternehmen in Freiburg und dem Schwarzwald.
               Modern, schnell, persönlich betreut.
             </p>
 
             {/* Location + Mail */}
-            <div className="flex items-center gap-2 text-sm text-gray-600 mb-3">
+            <div className="flex items-center gap-2 text-sm text-gray-400 mb-3">
               <svg className="w-4 h-4 text-primary-700 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                 <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
               </svg>
-              Freiburg im Breisgau, Deutschland
+              {siteConfig.location}, Deutschland
             </div>
             <a
-              href="mailto:nico.tritschler@icloud.com"
-              className="flex items-center gap-2 text-sm text-gray-500 hover:text-white transition-colors"
+              href={`mailto:${siteConfig.contactEmail}`}
+              className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
             >
               <svg className="w-4 h-4 text-primary-700 flex-shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
               </svg>
-              nico.tritschler@icloud.com
+              {siteConfig.contactEmail}
             </a>
           </div>
 
@@ -102,11 +96,9 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="border-t border-white/5 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-600">
+        <div className="border-t border-white/5 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-400">
           <p>&copy; {new Date().getFullYear()} WebVilo. Alle Rechte vorbehalten.</p>
-          <p>
-            Gebaut mit Leidenschaft <span aria-label="Herz" role="img">♥</span> im Schwarzwald
-          </p>
+          <p>Webdesign aus Freiburg im Breisgau</p>
         </div>
       </div>
     </footer>

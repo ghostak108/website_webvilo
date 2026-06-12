@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { scrollToSection } from '../utils/navigation'
 
 function ForestSilhouette() {
   const trees = [
@@ -107,7 +108,12 @@ export default function Hero() {
   useEffect(() => {
     const el = heroRef.current
     if (!el) return
-    el.querySelectorAll<HTMLElement>('[data-ha]').forEach((child, i) => {
+    const children = el.querySelectorAll<HTMLElement>('[data-ha]')
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    children.forEach((child, i) => {
+      child.classList.remove('opacity-0')
+      if (reduceMotion) return
       child.style.animationDelay = `${i * 160}ms`
       child.classList.add('animate-fade-up')
     })
@@ -134,7 +140,7 @@ export default function Hero() {
     <section
       id="home"
       ref={heroRef}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative min-h-screen min-h-[100svh] flex items-center justify-center overflow-hidden"
       style={{ background: 'linear-gradient(160deg, #071510 0%, #0d2818 40%, #1b4332 100%)' }}
       aria-labelledby="hero-heading"
     >
@@ -160,7 +166,7 @@ export default function Hero() {
         {/* Location badge */}
         <div
           data-ha
-          className="opacity-0 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-white/10 text-white/75 text-sm font-medium mb-8 backdrop-blur-sm"
+          className="opacity-0 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-white/10 text-white/85 text-sm font-medium mb-8 backdrop-blur-sm"
         >
           <svg className="w-3.5 h-3.5 text-primary-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
             <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
@@ -188,7 +194,7 @@ export default function Hero() {
         {/* Sub-heading */}
         <p
           data-ha
-          className="opacity-0 max-w-2xl mx-auto text-lg sm:text-xl text-white/65 leading-relaxed mb-10"
+          className="opacity-0 max-w-2xl mx-auto text-lg sm:text-xl text-white/75 leading-relaxed mb-10"
         >
           Wir bauen professionelle Websites für Unternehmen in Freiburg und dem Schwarzwald.
           Modern, schnell und auf Conversion optimiert — damit Ihre Kunden Sie finden und anfragen.
@@ -198,14 +204,14 @@ export default function Hero() {
         <div data-ha className="opacity-0 flex flex-col sm:flex-row items-center justify-center gap-4">
           <a
             href="#contact"
-            onClick={(e) => { e.preventDefault(); document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }) }}
+            onClick={(e) => { e.preventDefault(); scrollToSection('#contact') }}
             className="w-full sm:w-auto px-8 py-4 rounded-xl bg-primary-700 text-white font-bold text-lg hover:bg-primary-800 transition-all duration-200 shadow-lg shadow-primary-950/40 hover:shadow-xl hover:-translate-y-0.5 focus-visible:rounded-xl"
           >
             Kostenloses Erstgespräch →
           </a>
           <a
             href="#pricing"
-            onClick={(e) => { e.preventDefault(); document.querySelector('#pricing')?.scrollIntoView({ behavior: 'smooth' }) }}
+            onClick={(e) => { e.preventDefault(); scrollToSection('#pricing') }}
             className="w-full sm:w-auto px-8 py-4 rounded-xl border-2 border-white/25 text-white font-semibold text-lg hover:bg-white/10 hover:border-white/40 transition-all duration-200 focus-visible:rounded-xl"
           >
             Preise ansehen
@@ -213,10 +219,10 @@ export default function Hero() {
         </div>
 
         {/* Trust line */}
-        <div data-ha className="opacity-0 mt-12 flex flex-wrap items-center justify-center gap-6 text-white/45 text-sm">
+        <div data-ha className="opacity-0 mt-12 flex flex-wrap items-center justify-center gap-6 text-white/70 text-sm">
           {[
             'Keine versteckten Kosten',
-            'Antwort innerhalb von 24 Stunden',
+            'Persönliche Rückmeldung',
             'Persönliche Betreuung',
           ].map((item) => (
             <span key={item} className="flex items-center gap-2">

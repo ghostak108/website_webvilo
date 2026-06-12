@@ -1,4 +1,6 @@
+import type { MouseEvent } from 'react'
 import useReveal from '../hooks/useReveal'
+import { scrollToSection } from '../utils/navigation'
 
 const packages = [
   {
@@ -20,7 +22,7 @@ const packages = [
   },
   {
     name: 'Business',
-    subtitle: 'Unser beliebtestes Paket',
+    subtitle: 'Für umfassende Unternehmensauftritte',
     price: '1.999',
     description: 'Die vollständige Unternehmenswebsite mit allem, was Sie brauchen, um Kunden zu gewinnen.',
     features: [
@@ -43,7 +45,7 @@ const packages = [
     price: '3.499',
     description: 'Volle Power: Online-Shop, erweitertes SEO und alles, was Ihr Unternehmen nach vorne bringt.',
     features: [
-      'Unbegrenzte Seiten',
+      'Seitenumfang nach Projektanforderung',
       'Online-Shop (bis 100 Produkte)',
       'Umfassendes SEO-Paket',
       'Buchungssystem Integration',
@@ -61,9 +63,9 @@ const packages = [
 export default function Pricing() {
   const sectionRef = useReveal<HTMLElement>()
 
-  const scrollToContact = (e: React.MouseEvent) => {
+  const scrollToContact = (e: MouseEvent) => {
     e.preventDefault()
-    document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })
+    scrollToSection('#contact')
   }
 
   return (
@@ -89,7 +91,7 @@ export default function Pricing() {
               data-animate
               className={`opacity-0 relative rounded-2xl border transition-all duration-300 ${
                 pkg.highlight
-                  ? 'border-primary-300 shadow-xl shadow-primary-100/50 scale-[1.02]'
+                  ? 'border-primary-300 shadow-xl shadow-primary-100/50 md:scale-[1.02]'
                   : 'border-gray-200 shadow-sm hover:shadow-md hover:-translate-y-1'
               }`}
             >
@@ -113,7 +115,7 @@ export default function Pricing() {
                     ab
                   </span>
                   <span className={`text-4xl font-bold ${pkg.highlight ? 'text-white' : 'text-gray-900'}`}>
-                    {pkg.price}€
+                    {pkg.price} €
                   </span>
                 </div>
                 <p className={`text-sm mt-1 ${pkg.highlight ? 'text-primary-300' : 'text-gray-400'}`}>
@@ -155,7 +157,7 @@ export default function Pricing() {
             Kein passendes Paket dabei?{' '}
             <a
               href="#contact"
-              onClick={(e) => { e.preventDefault(); document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }) }}
+              onClick={(e) => { e.preventDefault(); scrollToSection('#contact') }}
               className="text-primary-700 font-medium hover:underline"
             >
               Individuelles Angebot anfragen →

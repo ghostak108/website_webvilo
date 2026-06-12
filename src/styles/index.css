@@ -31,12 +31,29 @@
   }
 
   body {
-    @apply font-sans text-gray-900 antialiased;
+    @apply overflow-x-hidden font-sans text-gray-900 antialiased;
+  }
+
+  noscript {
+    @apply block bg-amber-50 px-4 py-3 text-center text-sm text-amber-950;
   }
 
   *:focus-visible {
-    @apply outline-2 outline-offset-2 outline-primary-500;
+    outline: 3px solid #fe3232;
+    outline-offset: 3px;
   }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+.skip-link {
+  @apply fixed left-4 top-4 z-[100] -translate-y-24 rounded-lg bg-white px-4 py-3 text-sm font-semibold text-gray-900 shadow-xl transition-transform;
+}
+
+.skip-link:focus {
+  @apply translate-y-0;
 }
 
 /* Animationen für Nutzer mit reduzierter Bewegung sofort beenden —
@@ -52,5 +69,6 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

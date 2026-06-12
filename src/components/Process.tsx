@@ -1,4 +1,5 @@
 import useReveal from '../hooks/useReveal'
+import { scrollToSection } from '../utils/navigation'
 
 const steps = [
   {
@@ -14,7 +15,7 @@ const steps = [
   {
     number: '02',
     title: 'Konzept & Angebot',
-    description: 'Innerhalb von 48 Stunden erhalten Sie ein maßgeschneidertes Konzept und ein transparentes Festpreis-Angebot — ohne böse Überraschungen.',
+    description: 'Sie erhalten ein passendes Konzept und ein transparentes Angebot. Umfang, Zeitplan und mögliche Zusatzwünsche werden vor Projektbeginn festgehalten.',
     icon: (
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6" aria-hidden="true">
         <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
@@ -98,7 +99,7 @@ export default function Process() {
         <div data-animate className="opacity-0 mt-16 text-center">
           <a
             href="#contact"
-            onClick={(e) => { e.preventDefault(); document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }) }}
+            onClick={(e) => { e.preventDefault(); scrollToSection('#contact') }}
             className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-primary-700 text-white font-bold text-lg hover:bg-primary-800 transition-all duration-200 shadow-md hover:shadow-lg hover:-translate-y-0.5 focus-visible:rounded-xl"
           >
             Jetzt Schritt 1 starten — kostenlos

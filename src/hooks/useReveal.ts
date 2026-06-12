@@ -12,22 +12,30 @@ export default function useReveal<T extends HTMLElement = HTMLElement>(stagger =
     const el = ref.current
     if (!el) return
 
-    const reveal = (children: NodeListOf<HTMLElement>) => {
+    const children = el.querySelectorAll<HTMLElement>('[data-animate]')
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    const reveal = () => {
       children.forEach((child, i) => {
-        child.style.animationDelay = `${i * stagger}ms`
-        child.classList.add('animate-fade-up')
+        if (!reduceMotion) {
+          child.style.animationDelay = `${i * stagger}ms`
+          child.classList.add('animate-fade-up')
+        }
         child.classList.remove('opacity-0')
       })
     }
 
-    const children = el.querySelectorAll<HTMLElement>('[data-animate]')
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      reveal()
+      return
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         // Auch auslösen, wenn die Section bereits über dem Viewport liegt
         // (z. B. nach Anker-Sprung oder sehr schnellem Scrollen)
         if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
-          reveal(children)
+          reveal()
           observer.disconnect()
         }
       },

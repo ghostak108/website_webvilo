@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import useReveal from '../hooks/useReveal'
+import { scrollToSection } from '../utils/navigation'
 
 type WebsiteType = 'landingpage' | 'business' | 'shop'
 type PageCount = 'small' | 'medium' | 'large'
@@ -107,7 +108,7 @@ export default function Calculator() {
                 {typeOptions.map((opt) => (
                   <label
                     key={opt.value}
-                    className={`flex items-center gap-4 p-4 rounded-xl border-2 cursor-pointer transition-all duration-150 ${
+                    className={`flex items-center gap-4 p-4 rounded-xl border-2 cursor-pointer transition-all duration-150 focus-within:ring-2 focus-within:ring-primary-500 focus-within:ring-offset-2 ${
                       state.type === opt.value
                         ? 'border-primary-600 bg-primary-50'
                         : 'border-gray-200 hover:border-gray-300 bg-white'
@@ -142,7 +143,7 @@ export default function Calculator() {
                 {pageOptions.map((opt) => (
                   <label
                     key={opt.value}
-                    className={`flex-1 min-w-[120px] text-center px-4 py-3 rounded-xl border-2 cursor-pointer transition-all duration-150 text-sm font-medium ${
+                    className={`flex-1 min-w-[120px] text-center px-4 py-3 rounded-xl border-2 cursor-pointer transition-all duration-150 text-sm font-medium focus-within:ring-2 focus-within:ring-primary-500 focus-within:ring-offset-2 ${
                       state.pages === opt.value
                         ? 'border-primary-600 bg-primary-50 text-primary-800'
                         : 'border-gray-200 hover:border-gray-300 text-gray-700 bg-white'
@@ -169,7 +170,7 @@ export default function Calculator() {
                 {extras.map((extra) => (
                   <label
                     key={extra.key}
-                    className={`flex items-center justify-between p-4 rounded-xl border-2 cursor-pointer transition-all duration-150 ${
+                    className={`flex items-center justify-between p-4 rounded-xl border-2 cursor-pointer transition-all duration-150 focus-within:ring-2 focus-within:ring-forest-600 focus-within:ring-offset-2 ${
                       state[extra.key]
                         ? 'border-forest-500 bg-forest-50'
                         : 'border-gray-200 hover:border-gray-300 bg-white'
@@ -201,7 +202,7 @@ export default function Calculator() {
             </fieldset>
 
             {/* Express */}
-            <label className={`flex items-center justify-between p-4 rounded-xl border-2 cursor-pointer transition-all duration-150 ${
+            <label className={`flex items-center justify-between p-4 rounded-xl border-2 cursor-pointer transition-all duration-150 focus-within:ring-2 focus-within:ring-amber-500 focus-within:ring-offset-2 ${
               state.express ? 'border-amber-400 bg-amber-50' : 'border-gray-200 hover:border-gray-300 bg-white'
             }`}>
               <div className="flex items-center gap-3">
@@ -222,7 +223,7 @@ export default function Calculator() {
                   aria-label="Express-Lieferung"
                 />
                 <div>
-                  <div className="text-sm font-medium text-gray-800">Express-Lieferung ⚡</div>
+                  <div className="text-sm font-medium text-gray-800">Express-Lieferung</div>
                   <div className="text-xs text-gray-500">Fertig in 2 Wochen statt 4</div>
                 </div>
               </div>
@@ -234,9 +235,11 @@ export default function Calculator() {
           <div className="opacity-0" data-animate>
             <div className="sticky top-24 bg-forest-900 rounded-2xl p-8 text-white shadow-2xl">
               <div className="text-forest-300 text-sm font-medium mb-2">Ihre Schätzung</div>
-              <div className="text-5xl font-bold mb-1">
-                {lo.toLocaleString('de-DE')}€
-                <span className="text-2xl text-forest-300 font-normal"> – {hi.toLocaleString('de-DE')}€</span>
+              <div className="text-4xl sm:text-5xl leading-tight font-bold mb-1">
+                {lo.toLocaleString('de-DE')} €
+                <span className="block sm:inline text-xl sm:text-2xl text-forest-300 font-normal">
+                  {' '}– {hi.toLocaleString('de-DE')} €
+                </span>
               </div>
               <div className="text-forest-400 text-sm mb-8">einmalig, zzgl. MwSt. · unverbindliche Schätzung</div>
 
@@ -250,7 +253,7 @@ export default function Calculator() {
                   ...(state.gallery   ? [{ label: 'Extra', value: 'Galerie' }]                    : []),
                   ...(state.seo       ? [{ label: 'Extra', value: 'SEO-Paket' }]                  : []),
                   ...(state.multilang ? [{ label: 'Extra', value: 'Mehrsprachig' }]               : []),
-                  ...(state.express   ? [{ label: 'Option', value: '⚡ Express-Lieferung' }]      : []),
+                  ...(state.express   ? [{ label: 'Option', value: 'Express-Lieferung' }]         : []),
                 ].map((item, i) => (
                   <div key={i} className="flex items-center justify-between text-sm">
                     <span className="text-forest-400">{item.label}</span>
@@ -261,13 +264,13 @@ export default function Calculator() {
 
               <a
                 href="#contact"
-                onClick={(e) => { e.preventDefault(); document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }) }}
+                onClick={(e) => { e.preventDefault(); scrollToSection('#contact') }}
                 className="block w-full text-center px-6 py-4 rounded-xl bg-primary-700 text-white font-bold hover:bg-primary-800 transition-colors shadow-lg focus-visible:rounded-xl"
               >
                 Kostenloses Angebot anfordern →
               </a>
               <p className="text-center text-forest-400 text-xs mt-3">
-                Kein Spam. Keine Verpflichtung. Antwort in 24h.
+                Unverbindlich anfragen und persönlich Rückmeldung erhalten.
               </p>
             </div>
           </div>

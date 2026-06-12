@@ -1,4 +1,5 @@
 import useReveal from '../hooks/useReveal'
+import { scrollToSection } from '../utils/navigation'
 
 /**
  * Echte Projekt-Screenshots einbinden:
@@ -170,7 +171,7 @@ export default function Portfolio() {
                   <span className={`px-3 py-1 rounded-full text-xs font-semibold ${item.theme.chip}`}>
                     {item.category}
                   </span>
-                  <span className="text-forest-300/60 text-xs font-medium uppercase tracking-wide">
+                  <span className="text-forest-300/80 text-xs font-medium uppercase tracking-wide">
                     Designkonzept
                   </span>
                 </div>
@@ -190,13 +191,13 @@ export default function Portfolio() {
 
         {/* Hinweis + CTA */}
         <div data-animate className="opacity-0 mt-14 text-center">
-          <p className="text-forest-200/50 text-sm mb-6 max-w-xl mx-auto">
+          <p className="text-forest-200/75 text-sm mb-6 max-w-xl mx-auto">
             Bei den gezeigten Layouts handelt es sich um Designbeispiele, keine Kundenprojekte.
             Gerne zeigen wir Ihnen im Erstgespräch, wie Ihr individuelles Konzept aussehen kann.
           </p>
           <a
             href="#contact"
-            onClick={(e) => { e.preventDefault(); document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }) }}
+            onClick={(e) => { e.preventDefault(); scrollToSection('#contact') }}
             className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-primary-700 text-white font-bold hover:bg-primary-800 transition-all duration-200 shadow-lg shadow-primary-950/40 hover:-translate-y-0.5 focus-visible:rounded-xl"
           >
             Eigenes Projekt besprechen

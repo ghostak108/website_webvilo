@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react'
-import logoImg from '../assets/images/logo.png'
+import { useEffect, useRef, useState } from 'react'
+import Brand from './Brand'
+import { scrollToSection } from '../utils/navigation'
 
 const navLinks = [
   { label: 'Leistungen', href: '#services' },
@@ -12,6 +13,8 @@ const navLinks = [
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const mobileMenuRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 24)
@@ -22,13 +25,46 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  useEffect(() => {
+    if (!menuOpen) return
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    const focusTimer = window.setTimeout(() => {
+      mobileMenuRef.current?.querySelector<HTMLAnchorElement>('a')?.focus()
+    }, 0)
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setMenuOpen(false)
+      menuButtonRef.current?.focus()
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      window.clearTimeout(focusTimer)
+      window.removeEventListener('keydown', onKeyDown)
+      document.body.style.overflow = previousOverflow
+    }
+  }, [menuOpen])
+
+  useEffect(() => {
+    const desktopMedia = window.matchMedia('(min-width: 768px)')
+    const closeDesktopMenu = (event: MediaQueryListEvent) => {
+      if (event.matches) setMenuOpen(false)
+    }
+    desktopMedia.addEventListener('change', closeDesktopMenu)
+    return () => desktopMedia.removeEventListener('change', closeDesktopMenu)
+  }, [])
+
   const handleNavClick = (href: string) => {
     setMenuOpen(false)
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
+    window.requestAnimationFrame(() => scrollToSection(href))
   }
 
-  // Über dem dunklen Hero (nicht gescrollt, Menü zu) wird das Logo weiß invertiert.
-  // Sobald der Header einen hellen Hintergrund hat, bleibt das Logo farbig.
+  // Die Wortmarke wechselt passend zum Hintergrund; die Bildmarke bleibt
+  // unverändert in einer kontrastreichen Fläche und kann nicht ausblenden.
   const onDark = !isScrolled && !menuOpen
 
   return (
@@ -42,29 +78,13 @@ export default function Header() {
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Hauptnavigation">
         <div className="flex items-center justify-between h-16 md:h-20">
 
-          {/* Logo */}
           <a
             href="#home"
             onClick={(e) => { e.preventDefault(); handleNavClick('#home') }}
             className="flex items-center focus-visible:rounded"
             aria-label="WebVilo – zurück zur Startseite"
           >
-            <img
-              src={logoImg}
-              alt="WebVilo Logo"
-              width={44}
-              height={44}
-              loading="eager"
-              decoding="async"
-              className={`h-11 w-11 transition-[filter] duration-300 ${
-                onDark ? 'brightness-0 invert' : ''
-              }`}
-            />
-            <span className={`ml-1 text-lg font-bold tracking-tight transition-colors duration-300 ${
-              onDark ? 'text-white' : 'text-gray-900'
-            }`}>
-              WebVilo
-            </span>
+            <Brand textClassName={onDark ? 'text-white' : 'text-gray-900'} />
           </a>
 
           {/* Desktop nav */}
@@ -97,6 +117,8 @@ export default function Header() {
 
           {/* Mobile menu button */}
           <button
+            ref={menuButtonRef}
+            type="button"
             className={`md:hidden p-2 rounded-lg transition-colors focus-visible:rounded-lg ${
               onDark ? 'text-white hover:bg-white/10' : 'text-gray-700 hover:bg-gray-100'
             }`}
@@ -119,7 +141,11 @@ export default function Header() {
 
         {/* Mobile menu */}
         {menuOpen && (
-          <div id="mobile-menu" className="md:hidden bg-white border-t border-gray-100 rounded-b-2xl shadow-lg pb-4">
+          <div
+            ref={mobileMenuRef}
+            id="mobile-menu"
+            className="max-h-[calc(100vh-4rem)] overflow-y-auto md:hidden bg-white border-t border-gray-100 rounded-b-2xl shadow-lg pb-4"
+          >
             <ul className="flex flex-col gap-1 pt-2" role="list">
               {navLinks.map((link) => (
                 <li key={link.href}>

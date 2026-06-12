@@ -3,36 +3,36 @@ import useReveal from '../hooks/useReveal'
 const team = [
   {
     name: 'Nico Tritschler',
-    role: 'Mitgründer · Projektleitung & Entwicklung',
-    bio: 'Studiert Sustainable Systems Engineering an der Universität Freiburg. Verantwortet Konzeption, Kundenkontakt und technische Umsetzung — Ihr direkter Ansprechpartner von der ersten Idee bis zum Go-Live.',
+    role: 'Mitgründer',
+    bio: 'Studiert Sustainable Systems Engineering an der Universität Freiburg im Breisgau und ist Mitgründer von WebVilo.',
     initials: 'NT',
     gradient: 'from-primary-800 to-primary-950',
   },
   {
     name: 'Noah Sänger',
-    role: 'Mitgründer · Technik & Konzeption',
-    bio: 'Studiert Mikrosystemtechnik an der Universität Freiburg. Bringt technisches Verständnis und strukturiertes Arbeiten in jedes Projekt — von der Architektur bis zum letzten Detail.',
+    role: 'Mitgründer',
+    bio: 'Studiert Mikrosystemtechnik an der Universität Freiburg im Breisgau und ist Mitgründer von WebVilo.',
     initials: 'NS',
     gradient: 'from-forest-700 to-forest-900',
   },
   {
     name: 'Lias Bischof',
-    role: 'Entwicklung',
-    bio: 'Student mit Schwerpunkt IT und Programmierung. Setzt Designs in sauberen, schnellen Code um und sorgt dafür, dass technisch alles rund läuft.',
+    role: 'IT & Programmierung',
+    bio: 'Student und Teil des WebVilo-Teams im Bereich IT und Programmierung.',
     initials: 'LB',
     gradient: 'from-gray-700 to-gray-900',
   },
   {
     name: 'Kai Lampel',
-    role: 'Entwicklung',
-    bio: 'Student mit Schwerpunkt IT und Programmierung. Kümmert sich um Umsetzung, Tests und Performance — damit Ihre Website auf jedem Gerät zuverlässig funktioniert.',
+    role: 'IT & Programmierung',
+    bio: 'Student und Teil des WebVilo-Teams im Bereich IT und Programmierung.',
     initials: 'KL',
     gradient: 'from-forest-800 to-gray-900',
   },
   {
     name: 'Habib Bashar',
-    role: 'Social Media & Kommunikation',
-    bio: 'Verantwortet unsere Kanäle und unterstützt Kunden dabei, ihre neue Website auch in den sozialen Medien sichtbar zu machen.',
+    role: 'Social Media',
+    bio: 'Unterstützt WebVilo im Bereich Social Media.',
     initials: 'HB',
     gradient: 'from-primary-900 to-gray-900',
   },
@@ -53,8 +53,8 @@ export default function Team() {
             Jung, technisch stark, persönlich
           </h2>
           <p className="max-w-2xl mx-auto text-lg text-gray-500">
-            Fünf Köpfe aus Freiburg und dem Schwarzwald — mit aktuellem Know-how aus Studium und
-            Praxis. Bei uns sprechen Sie direkt mit den Menschen, die Ihre Website bauen.
+            Fünf Teammitglieder mit technischen, gestalterischen und kommunikativen Schwerpunkten.
+            Bei WebVilo stimmen Sie Ihr Projekt direkt mit dem Team ab.
           </p>
         </div>
 

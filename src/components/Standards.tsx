@@ -33,8 +33,8 @@ const promises = [
     ),
   },
   {
-    title: 'Antwort innerhalb von 24 Stunden',
-    text: 'Ob Anfrage, Frage oder Änderungswunsch: Sie erreichen uns direkt und bekommen werktags innerhalb eines Tages eine Antwort — vom Menschen, nicht vom Bot.',
+    title: 'Klare Kommunikation',
+    text: 'Anfragen, Rückfragen und Änderungswünsche gehen direkt an das Team. Reaktionszeiten und nächste Schritte werden transparent abgestimmt.',
     icon: (
       <svg fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6" aria-hidden="true">
         <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -78,18 +78,17 @@ export default function Standards() {
           ))}
         </div>
 
-        {/* Gründer-Statement statt erfundener Kundenstimmen */}
         <div data-animate className="opacity-0 mt-14">
-          <figure className="max-w-3xl mx-auto bg-forest-900 rounded-2xl p-8 sm:p-10 text-center">
-            <blockquote className="text-white text-lg sm:text-xl leading-relaxed font-medium">
-              „Wir sind ein junges Team — und genau das ist unser Vorteil: aktuelles technisches
-              Know-how, moderne Designsprache und die Motivation, jedes Projekt zu unserem
-              Aushängeschild zu machen. Ihre Website ist bei uns keine Auftragsnummer.“
-            </blockquote>
-            <figcaption className="mt-6 text-forest-300 text-sm font-medium">
-              Nico Tritschler &amp; Noah Sänger — Gründer von WebVilo
-            </figcaption>
-          </figure>
+          <div className="max-w-3xl mx-auto bg-forest-900 rounded-2xl p-8 sm:p-10 text-center">
+            <h3 className="text-white text-xl font-semibold mb-3">
+              Direkte Zusammenarbeit statt anonymer Übergaben
+            </h3>
+            <p className="text-forest-200/80 leading-relaxed">
+              Von der ersten Abstimmung bis zum Launch bleibt das WebVilo-Team erreichbar.
+              Entscheidungen, Änderungen und technische Fragen werden verständlich dokumentiert
+              und gemeinsam besprochen.
+            </p>
+          </div>
         </div>
       </div>
     </section>
