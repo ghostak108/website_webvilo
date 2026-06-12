@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState } from 'react'
+import useReveal from '../hooks/useReveal'
 
 const faqs = [
   {
@@ -31,32 +32,9 @@ const faqs = [
   },
 ]
 
-function useIntersection(ref: React.RefObject<Element>) {
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.querySelectorAll<HTMLElement>('[data-animate]').forEach((child, i) => {
-            child.style.animationDelay = `${i * 60}ms`
-            child.classList.add('animate-fade-up')
-            child.classList.remove('opacity-0')
-          })
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.1 }
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [ref])
-}
-
 export default function FAQ() {
   const [open, setOpen] = useState<number | null>(0)
-  const sectionRef = useRef<HTMLDivElement>(null)
-  useIntersection(sectionRef)
+  const sectionRef = useReveal<HTMLElement>(60)
 
   return (
     <section id="faq" ref={sectionRef} className="py-24 bg-white" aria-labelledby="faq-heading">

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import useReveal from '../hooks/useReveal'
 
 function TanneIcon({ className = '' }: { className?: string }) {
   return (
@@ -24,31 +24,8 @@ const highlights = [
   },
 ]
 
-function useIntersection(ref: React.RefObject<Element>) {
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.querySelectorAll<HTMLElement>('[data-animate]').forEach((child, i) => {
-            child.style.animationDelay = `${i * 120}ms`
-            child.classList.add('animate-fade-up')
-            child.classList.remove('opacity-0')
-          })
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.1 }
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [ref])
-}
-
 export default function Regional() {
-  const sectionRef = useRef<HTMLDivElement>(null)
-  useIntersection(sectionRef)
+  const sectionRef = useReveal<HTMLElement>()
 
   return (
     <section
@@ -66,7 +43,7 @@ export default function Regional() {
         <TanneIcon className="absolute right-32 bottom-0 text-forest-800 h-40 opacity-15" />
         {/* Red accent glow */}
         <div
-          className="absolute top-0 right-0 w-72 h-72 rounded-full opacity-8"
+          className="absolute top-0 right-0 w-72 h-72 rounded-full opacity-10"
           style={{ background: 'radial-gradient(circle, #9b1c1c 0%, transparent 70%)' }}
         />
       </div>
@@ -110,12 +87,11 @@ export default function Regional() {
 
           {/* Right: Highlights */}
           <div className="space-y-5">
-            {highlights.map((h, i) => (
+            {highlights.map((h) => (
               <div
                 key={h.title}
                 data-animate
-                className="opacity-0 bg-white/8 border border-white/12 rounded-2xl p-6 backdrop-blur-sm hover:bg-white/12 transition-colors duration-200"
-                style={{ '--delay': `${i * 120}ms` } as React.CSSProperties}
+                className="opacity-0 bg-white/10 border border-white/15 rounded-2xl p-6 backdrop-blur-sm hover:bg-white/15 transition-colors duration-200"
               >
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 rounded-xl bg-primary-700/80 flex items-center justify-center flex-shrink-0">

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import useReveal from '../hooks/useReveal'
 
 const services = [
   {
@@ -47,31 +47,8 @@ const services = [
   },
 ]
 
-function useIntersection(ref: React.RefObject<Element>) {
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.querySelectorAll<HTMLElement>('[data-animate]').forEach((child, i) => {
-            child.style.animationDelay = `${i * 100}ms`
-            child.classList.add('animate-fade-up')
-            child.classList.remove('opacity-0')
-          })
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.1 }
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [ref])
-}
-
 export default function Features() {
-  const sectionRef = useRef<HTMLDivElement>(null)
-  useIntersection(sectionRef)
+  const sectionRef = useReveal<HTMLElement>(100)
 
   return (
     <section id="services" ref={sectionRef} className="py-24 bg-gray-50" aria-labelledby="services-heading">
@@ -114,7 +91,7 @@ export default function Features() {
           {[
             { value: '2–4 Wochen', label: 'bis zur fertigen Website' },
             { value: '90+',        label: 'Google Lighthouse Score' },
-            { value: '48h',        label: 'Antwortzeit garantiert' },
+            { value: '24h',        label: 'Antwortzeit auf Anfragen' },
             { value: '100 %',      label: 'regional & persönlich' },
           ].map((stat) => (
             <div

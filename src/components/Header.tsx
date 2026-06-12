@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react'
-import logoImg from '../assets/images/logo_transparent_gem.png'
+import logoImg from '../assets/images/logo.png'
 
 const navLinks = [
   { label: 'Leistungen', href: '#services' },
   { label: 'Preise',     href: '#pricing' },
+  { label: 'Beispiele',  href: '#portfolio' },
   { label: 'Über uns',  href: '#regional' },
-  { label: 'Referenzen', href: '#testimonials' },
   { label: 'FAQ',        href: '#faq' },
 ]
 
@@ -14,7 +14,10 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 60)
+    const onScroll = () => setIsScrolled(window.scrollY > 24)
+    // Initialzustand direkt setzen — sonst zeigt der Header nach einem Reload
+    // mitten auf der Seite den transparenten Zustand (weißes Logo auf Weiß)
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
@@ -24,11 +27,15 @@ export default function Header() {
     document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
   }
 
+  // Über dem dunklen Hero (nicht gescrollt, Menü zu) wird das Logo weiß invertiert.
+  // Sobald der Header einen hellen Hintergrund hat, bleibt das Logo farbig.
+  const onDark = !isScrolled && !menuOpen
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/97 backdrop-blur-sm shadow-sm border-b border-gray-100'
+        isScrolled || menuOpen
+          ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100'
           : 'bg-transparent'
       }`}
     >
@@ -45,10 +52,19 @@ export default function Header() {
             <img
               src={logoImg}
               alt="WebVilo Logo"
-              className={`h-10 w-auto transition-all duration-300 ${
-                isScrolled ? '' : 'brightness-0 invert'
+              width={44}
+              height={44}
+              loading="eager"
+              decoding="async"
+              className={`h-11 w-11 transition-[filter] duration-300 ${
+                onDark ? 'brightness-0 invert' : ''
               }`}
             />
+            <span className={`ml-1 text-lg font-bold tracking-tight transition-colors duration-300 ${
+              onDark ? 'text-white' : 'text-gray-900'
+            }`}>
+              WebVilo
+            </span>
           </a>
 
           {/* Desktop nav */}
@@ -59,9 +75,9 @@ export default function Header() {
                   href={link.href}
                   onClick={(e) => { e.preventDefault(); handleNavClick(link.href) }}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors focus-visible:rounded-lg ${
-                    isScrolled
-                      ? 'text-gray-600 hover:text-primary-800 hover:bg-primary-50'
-                      : 'text-white/80 hover:text-white hover:bg-white/10'
+                    onDark
+                      ? 'text-white/80 hover:text-white hover:bg-white/10'
+                      : 'text-gray-600 hover:text-primary-800 hover:bg-primary-50'
                   }`}
                 >
                   {link.label}
@@ -82,7 +98,7 @@ export default function Header() {
           {/* Mobile menu button */}
           <button
             className={`md:hidden p-2 rounded-lg transition-colors focus-visible:rounded-lg ${
-              isScrolled ? 'text-gray-700 hover:bg-gray-100' : 'text-white hover:bg-white/10'
+              onDark ? 'text-white hover:bg-white/10' : 'text-gray-700 hover:bg-gray-100'
             }`}
             onClick={() => setMenuOpen((v) => !v)}
             aria-expanded={menuOpen}

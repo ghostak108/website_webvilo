@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import useReveal from '../hooks/useReveal'
 
 const packages = [
   {
@@ -58,31 +58,8 @@ const packages = [
   },
 ]
 
-function useIntersection(ref: React.RefObject<Element>) {
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.querySelectorAll<HTMLElement>('[data-animate]').forEach((child, i) => {
-            child.style.animationDelay = `${i * 120}ms`
-            child.classList.add('animate-fade-up')
-            child.classList.remove('opacity-0')
-          })
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.1 }
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [ref])
-}
-
 export default function Pricing() {
-  const sectionRef = useRef<HTMLDivElement>(null)
-  useIntersection(sectionRef)
+  const sectionRef = useReveal<HTMLElement>()
 
   const scrollToContact = (e: React.MouseEvent) => {
     e.preventDefault()

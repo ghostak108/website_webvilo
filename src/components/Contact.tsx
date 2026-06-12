@@ -1,4 +1,5 @@
-import { useState, useRef, useEffect, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
+import useReveal from '../hooks/useReveal'
 
 interface FormState {
   name: string
@@ -8,7 +9,25 @@ interface FormState {
   interest: string
 }
 
-type Status = 'idle' | 'loading' | 'success' | 'error'
+type Status = 'idle' | 'success'
+
+// TODO: Sobald ein Backend/E-Mail-Service (z. B. eigener Endpoint, Formspree o. Ä.)
+// vorhanden ist, hier die mailto-Übergabe durch einen echten Versand ersetzen.
+const CONTACT_EMAIL = 'nico.tritschler@icloud.com'
+
+function buildMailto(form: FormState): string {
+  const subject = `Projektanfrage über die WebVilo-Website${form.interest ? ` – ${form.interest}` : ''}`
+  const body = [
+    `Name: ${form.name}`,
+    `E-Mail: ${form.email}`,
+    form.phone ? `Telefon: ${form.phone}` : null,
+    form.interest ? `Interesse: ${form.interest}` : null,
+    '',
+    'Projektbeschreibung:',
+    form.message,
+  ].filter((line) => line !== null).join('\n')
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+}
 
 const interests = [
   'Landingpage',
@@ -23,27 +42,7 @@ export default function Contact() {
   const [form, setForm] = useState<FormState>({ name: '', email: '', phone: '', message: '', interest: '' })
   const [status, setStatus] = useState<Status>('idle')
   const [errors, setErrors] = useState<Partial<FormState>>({})
-  const sectionRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const el = sectionRef.current
-    if (!el) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.querySelectorAll<HTMLElement>('[data-animate]').forEach((child, i) => {
-            child.style.animationDelay = `${i * 100}ms`
-            child.classList.add('animate-fade-up')
-            child.classList.remove('opacity-0')
-          })
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.1 }
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
+  const sectionRef = useReveal<HTMLElement>(100)
 
   function validate(): boolean {
     const e: Partial<FormState> = {}
@@ -55,13 +54,13 @@ export default function Contact() {
     return Object.keys(e).length === 0
   }
 
-  async function handleSubmit(e: FormEvent) {
+  function handleSubmit(e: FormEvent) {
     e.preventDefault()
     if (!validate()) return
-    setStatus('loading')
-    await new Promise((r) => setTimeout(r, 1200))
+    // Öffnet das E-Mail-Programm mit vorausgefüllter Nachricht.
+    // Die Formulardaten bleiben erhalten, falls der Versand abgebrochen wird.
+    window.location.href = buildMailto(form)
     setStatus('success')
-    setForm({ name: '', email: '', phone: '', message: '', interest: '' })
   }
 
   const inputBase = 'w-full rounded-xl border bg-white px-4 py-3 text-sm text-gray-900 placeholder-gray-400 outline-none transition-all duration-200 focus:ring-2 focus:ring-primary-500 focus:border-primary-500'
@@ -96,8 +95,8 @@ export default function Contact() {
                     </svg>
                   ),
                   label: 'E-Mail',
-                  value: 'nico.tritschler@icloud.com',
-                  href: 'mailto:nico.tritschler@icloud.com',
+                  value: CONTACT_EMAIL,
+                  href: `mailto:${CONTACT_EMAIL}`,
                 },
                 {
                   icon: (
@@ -139,7 +138,8 @@ export default function Contact() {
                   <span className="font-semibold">48-Stunden-Versprechen</span>
                 </div>
                 <p className="text-forest-200 text-sm leading-relaxed">
-                  Sie erhalten innerhalb von 48 Stunden ein erstes Konzept und ein transparentes Festpreis-Angebot — oder das Erstgespräch ist auf unsere Rechnung.
+                  Nach dem Erstgespräch erhalten Sie innerhalb von 48 Stunden ein erstes Konzept
+                  und ein transparentes Festpreis-Angebot — kostenlos und unverbindlich.
                 </p>
               </div>
             </div>
@@ -155,13 +155,22 @@ export default function Contact() {
                       <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                     </svg>
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">Nachricht erhalten!</h3>
-                  <p className="text-gray-500 mb-6">Danke für Ihre Anfrage. Wir melden uns innerhalb von 24 Stunden bei Ihnen.</p>
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">Fast geschafft!</h3>
+                  <p className="text-gray-500 mb-2">
+                    Ihr E-Mail-Programm sollte sich mit der vorbereiteten Nachricht geöffnet haben.
+                    Bitte senden Sie die E-Mail dort ab — wir antworten innerhalb von 24 Stunden.
+                  </p>
+                  <p className="text-gray-500 mb-6 text-sm">
+                    Hat sich nichts geöffnet? Schreiben Sie uns direkt an{' '}
+                    <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary-700 font-medium hover:underline">
+                      {CONTACT_EMAIL}
+                    </a>
+                  </p>
                   <button
                     onClick={() => setStatus('idle')}
                     className="px-6 py-2.5 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
                   >
-                    Weitere Nachricht senden
+                    Zurück zum Formular
                   </button>
                 </div>
               ) : (
@@ -262,25 +271,17 @@ export default function Contact() {
 
                     <button
                       type="submit"
-                      disabled={status === 'loading'}
-                      className="w-full flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-primary-700 text-white font-bold hover:bg-primary-800 disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200 focus-visible:rounded-xl shadow-md"
-                      aria-busy={status === 'loading'}
+                      className="w-full flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-primary-700 text-white font-bold hover:bg-primary-800 transition-all duration-200 focus-visible:rounded-xl shadow-md"
                     >
-                      {status === 'loading' ? (
-                        <>
-                          <svg className="animate-spin w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
-                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-                          </svg>
-                          Wird gesendet…
-                        </>
-                      ) : (
-                        'Kostenlose Anfrage senden →'
-                      )}
+                      Kostenlose Anfrage senden →
                     </button>
 
                     <p className="text-center text-xs text-gray-400">
-                      Keine Verpflichtung. Kein Spam. Antwort in 24h.
+                      Beim Absenden öffnet sich Ihr E-Mail-Programm mit der vorbereiteten Nachricht.
+                      Ihre Angaben verarbeiten wir ausschließlich zur Beantwortung Ihrer Anfrage —{' '}
+                      <a href="#/datenschutz" className="underline hover:text-gray-600">
+                        Datenschutzerklärung
+                      </a>.
                     </p>
                   </div>
                 </form>

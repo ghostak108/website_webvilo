@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO: Sitemap-URL ergänzen, sobald die Domain feststeht:
+# Sitemap: https://www.DOMAIN.de/sitemap.xml

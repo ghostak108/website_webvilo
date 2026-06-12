@@ -59,6 +59,30 @@ function ForestSilhouette() {
   )
 }
 
+/* Angedeutete Münster-Silhouette als Hommage an Freiburg — bewusst dezent */
+function MuensterSilhouette({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 120 300" fill="currentColor" className={className} aria-hidden="true">
+      {/* Turmspitze */}
+      <polygon points="60,0 78,110 42,110" opacity="0.9" />
+      <rect x="58" y="-8" width="4" height="14" />
+      {/* Turmschaft mit Maßwerk-Andeutung */}
+      <rect x="44" y="110" width="32" height="80" />
+      <rect x="50" y="120" width="6" height="28" opacity="0.4" fill="#0d2818" />
+      <rect x="64" y="120" width="6" height="28" opacity="0.4" fill="#0d2818" />
+      {/* Langhaus */}
+      <rect x="10" y="190" width="100" height="110" />
+      <polygon points="10,190 0,210 0,300 10,300" />
+      <polygon points="110,190 120,210 120,300 110,300" />
+      {/* Fenster */}
+      <rect x="24" y="210" width="8" height="34" opacity="0.4" fill="#0d2818" />
+      <rect x="44" y="210" width="8" height="34" opacity="0.4" fill="#0d2818" />
+      <rect x="68" y="210" width="8" height="34" opacity="0.4" fill="#0d2818" />
+      <rect x="88" y="210" width="8" height="34" opacity="0.4" fill="#0d2818" />
+    </svg>
+  )
+}
+
 const pixelDots = [
   { top: '8%',  left: '12%',  size: 4 },
   { top: '14%', left: '78%',  size: 6 },
@@ -75,8 +99,11 @@ const pixelDots = [
 ]
 
 export default function Hero() {
-  const heroRef = useRef<HTMLDivElement>(null)
+  const heroRef = useRef<HTMLElement>(null)
+  const forestRef = useRef<HTMLDivElement>(null)
+  const glowRef = useRef<HTMLDivElement>(null)
 
+  // Entrance-Animation
   useEffect(() => {
     const el = heroRef.current
     if (!el) return
@@ -84,6 +111,23 @@ export default function Hero() {
       child.style.animationDelay = `${i * 160}ms`
       child.classList.add('animate-fade-up')
     })
+  }, [])
+
+  // Dezenter Parallax-Effekt (nur transform, rAF-gedrosselt)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let raf = 0
+    const onScroll = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const y = window.scrollY
+        if (y > window.innerHeight * 1.2) return
+        if (forestRef.current) forestRef.current.style.transform = `translateY(${y * 0.16}px)`
+        if (glowRef.current)   glowRef.current.style.transform   = `translateY(${y * 0.08}px)`
+      })
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf) }
   }, [])
 
   return (
@@ -94,8 +138,8 @@ export default function Hero() {
       style={{ background: 'linear-gradient(160deg, #071510 0%, #0d2818 40%, #1b4332 100%)' }}
       aria-labelledby="hero-heading"
     >
-      {/* Pixel dots referencing logo design */}
-      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+      {/* Atmosphäre: Pixel-Dots, Glows, Münster */}
+      <div ref={glowRef} className="absolute inset-0 pointer-events-none will-change-transform" aria-hidden="true">
         {pixelDots.map((d, i) => (
           <div
             key={i}
@@ -103,20 +147,20 @@ export default function Hero() {
             style={{ top: d.top, left: d.left, width: d.size, height: d.size }}
           />
         ))}
-        {/* Red glow accent */}
         <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full opacity-10"
           style={{ background: 'radial-gradient(circle, #9b1c1c 0%, transparent 70%)' }} />
-        <div className="absolute top-1/4 left-0 w-[300px] h-[300px] rounded-full opacity-8"
+        <div className="absolute top-1/4 left-0 w-[300px] h-[300px] rounded-full opacity-10"
           style={{ background: 'radial-gradient(circle, #2d6a4f 0%, transparent 70%)' }} />
+        <MuensterSilhouette className="absolute bottom-0 left-[6%] h-[55vh] max-h-[480px] w-auto text-forest-100 opacity-[0.06] hidden md:block" />
       </div>
 
       {/* Content */}
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pb-44 pt-24">
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pb-44 pt-28">
 
         {/* Location badge */}
         <div
           data-ha
-          className="opacity-0 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-white/8 text-white/75 text-sm font-medium mb-8 backdrop-blur-sm"
+          className="opacity-0 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-white/10 text-white/75 text-sm font-medium mb-8 backdrop-blur-sm"
         >
           <svg className="w-3.5 h-3.5 text-primary-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
             <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
@@ -128,12 +172,17 @@ export default function Hero() {
         <h1
           id="hero-heading"
           data-ha
-          className="opacity-0 text-4xl sm:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6 tracking-tight"
+          className="opacity-0 text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white leading-[1.08] mb-6 tracking-tight"
         >
-          Webseiten, die{' '}
-          <span className="text-primary-400">verkaufen.</span>
+          Freiburger Webdesign,
           <br />
-          <span className="text-forest-300">Für den Schwarzwald.</span>
+          <span className="bg-gradient-to-r from-forest-300 to-forest-400 bg-clip-text text-transparent">
+            das Wurzeln schlägt
+          </span>{' '}
+          &{' '}
+          <span className="bg-gradient-to-r from-primary-400 to-primary-500 bg-clip-text text-transparent">
+            Kunden gewinnt.
+          </span>
         </h1>
 
         {/* Sub-heading */}
@@ -141,8 +190,8 @@ export default function Hero() {
           data-ha
           className="opacity-0 max-w-2xl mx-auto text-lg sm:text-xl text-white/65 leading-relaxed mb-10"
         >
-          Wir bauen professionelle Websites für Kleinunternehmen in Freiburg und dem Schwarzwald.
-          Modern, schnell und auf Conversion optimiert — damit Ihre Kunden Sie finden und anrufen.
+          Wir bauen professionelle Websites für Unternehmen in Freiburg und dem Schwarzwald.
+          Modern, schnell und auf Conversion optimiert — damit Ihre Kunden Sie finden und anfragen.
         </p>
 
         {/* CTA */}
@@ -150,14 +199,14 @@ export default function Hero() {
           <a
             href="#contact"
             onClick={(e) => { e.preventDefault(); document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }) }}
-            className="w-full sm:w-auto px-8 py-4 rounded-xl bg-primary-700 text-white font-bold text-lg hover:bg-primary-800 transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-y-0.5 focus-visible:rounded-xl"
+            className="w-full sm:w-auto px-8 py-4 rounded-xl bg-primary-700 text-white font-bold text-lg hover:bg-primary-800 transition-all duration-200 shadow-lg shadow-primary-950/40 hover:shadow-xl hover:-translate-y-0.5 focus-visible:rounded-xl"
           >
             Kostenloses Erstgespräch →
           </a>
           <a
             href="#pricing"
             onClick={(e) => { e.preventDefault(); document.querySelector('#pricing')?.scrollIntoView({ behavior: 'smooth' }) }}
-            className="w-full sm:w-auto px-8 py-4 rounded-xl border-2 border-white/25 text-white font-semibold text-lg hover:bg-white/8 hover:border-white/40 transition-all duration-200 focus-visible:rounded-xl"
+            className="w-full sm:w-auto px-8 py-4 rounded-xl border-2 border-white/25 text-white font-semibold text-lg hover:bg-white/10 hover:border-white/40 transition-all duration-200 focus-visible:rounded-xl"
           >
             Preise ansehen
           </a>
@@ -166,8 +215,8 @@ export default function Hero() {
         {/* Trust line */}
         <div data-ha className="opacity-0 mt-12 flex flex-wrap items-center justify-center gap-6 text-white/45 text-sm">
           {[
-            'Kein versteckter Kostenpunkt',
-            'Antwort in 24 Stunden',
+            'Keine versteckten Kosten',
+            'Antwort innerhalb von 24 Stunden',
             'Persönliche Betreuung',
           ].map((item) => (
             <span key={item} className="flex items-center gap-2">
@@ -181,7 +230,7 @@ export default function Hero() {
       </div>
 
       {/* Forest silhouette */}
-      <div className="absolute bottom-0 left-0 right-0 pointer-events-none" aria-hidden="true">
+      <div ref={forestRef} className="absolute bottom-0 left-0 right-0 pointer-events-none will-change-transform" aria-hidden="true">
         <ForestSilhouette />
       </div>
 
